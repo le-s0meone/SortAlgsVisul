@@ -44,7 +44,9 @@ int main(int argc, char *argv[]){
     QuickSort(x, y, renderer, ara);
   }
   SDL_DestroyRenderer(renderer);
+  renderer = nullptr;
   SDL_DestroyWindow(window);
+  window = nullptr;
   SDL_Quit();
 	return 0;
 }
