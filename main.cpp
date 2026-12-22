@@ -1,4 +1,5 @@
 #include <iostream>
+#include <SDL2/SDL_main.h>
 #include <SDL2/SDL.h>
 #include "SAV.h"
 #include <random>
@@ -11,7 +12,7 @@ void coi(std::vector<int> &ars, std::vector<int> arr){
     ars.push_back(arr[i]);
   }
 }
-int main(){
+int main(int argc, char *argv[]){
   SDL_Window *window = nullptr; 
   SDL_Renderer *renderer = nullptr; 
   SDL_Init(SDL_INIT_VIDEO);
@@ -30,9 +31,7 @@ int main(){
     }
     for(int i = 0; i < lenny; i++){
       std::random_device special;
-      std::mt19937 gen(special());
-      std::uniform_int_distribution<int> dist(0, lenny - 1);
-      swap(arr[i], arr[dist(gen)]);
+      swap(arr[i], arr[((special()%lenny) + lenny)%lenny]);
     }
     SDL_SetWindowTitle(window, "RadixSort");
     coi(ara, arr);
