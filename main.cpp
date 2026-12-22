@@ -43,5 +43,8 @@ int main(int argc, char *argv[]){
     coi(ara, arr);
     QuickSort(x, y, renderer, ara);
   }
+  SDL_DestroyRenderer(renderer);
+  SDL_DestroyWindow(window);
+  SDL_Quit();
 	return 0;
 }
